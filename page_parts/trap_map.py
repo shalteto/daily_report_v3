@@ -139,7 +139,7 @@ def trap_map(width=400, height=400, mode="稼働中", multi_select="multi-object
         layers=[layer],
         initial_view_state=view_state,
         map_style=map_style_url,
-        tooltip={"text": "{trap_name}"},
+        tooltip={"text": "No.{trap_id}/{trap_name}/{trap_type}"},
     )
     if mode != "稼働中":
         st.caption("🔵稼働中  🔴撤去済み")

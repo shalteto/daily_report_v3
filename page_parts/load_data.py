@@ -9,7 +9,7 @@ def get_all_data():
     query = """
     SELECT * FROM c
     WHERE (
-        c.category IN ('user', 'order')
+        c.category IN ('user', 'order', 'daily_file', 'result_file')
         OR (
             c.category IN ('trap', 'daily', 'result')
             AND IS_DEFINED(c.fy)
@@ -29,6 +29,8 @@ def get_all_data():
     traps = []
     daily_reports = []
     catch_results = []
+    daily_file = []
+    result_file = []
     orders = []
 
     for item in data:
@@ -42,6 +44,10 @@ def get_all_data():
             daily_reports.append(filtered_item)
         elif filtered_item["category"] == "result":
             catch_results.append(filtered_item)
+        elif filtered_item["category"] == "daily_file":
+            daily_file.append(filtered_item)
+        elif filtered_item["category"] == "result_file":
+            result_file.append(filtered_item)
         elif filtered_item["category"] == "order":
             orders.append(filtered_item)
 
@@ -50,6 +56,8 @@ def get_all_data():
         "traps": traps,
         "daily_reports": daily_reports,
         "catch_results": catch_results,
+        "daily_file": daily_file,
+        "result_file": result_file,
         "orders": orders,
     }
 
