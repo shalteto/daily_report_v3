@@ -18,6 +18,9 @@ def main():
     traps = st.session_state.traps
     df = pd.DataFrame(traps)
 
+    st.caption("わな稼働状況のデータ")
+    st.data_editor(df, use_container_width=True)
+
     # 日付処理
     today = datetime.now().date()
     df["start_date"] = pd.to_datetime(df["start_date"])
